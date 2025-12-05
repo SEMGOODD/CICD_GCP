@@ -14,12 +14,12 @@ steps:
   args: ['run', 'test']
 
 - name: 'gcr.io/cloud-builders/docker'
-  args: ['build', '-t', 'europe-west9-docker.pkg.dev/$PROJECT_ID/repo-docker/mon-app-react', '.']
+  args: ['build', '-t', 'europe-west9-docker.pkg.dev/$PROJECT_ID/ci-cd-docker/mon-app-react-with-tests', '.']
 
 #$PROJECT_ID : Cloud Build la remplacera automatiquement par project5-479818 lors de l'exécution
 
 - name: 'gcr.io/cloud-builders/docker'
-  args: ['push', 'europe-west9-docker.pkg.dev/$PROJECT_ID/repo-docker/mon-app-react']
+  args: ['push', 'europe-west9-docker.pkg.dev/$PROJECT_ID/ci-cd-docker/mon-app-react-with-tests']
 
 # Dernière étape: Déployer sur Cloud Run
 - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
@@ -29,7 +29,7 @@ steps:
   - 'deploy'
   - 'gcp-project5'
   - '--image'
-  - 'europe-west9-docker.pkg.dev/$PROJECT_ID/repo-docker/mon-app-react'
+  - 'europe-west9-docker.pkg.dev/$PROJECT_ID/ci-cd-docker/mon-app-react-with-tests'
   - '--region'
   - 'europe-west9'
   - '--platform'
@@ -39,7 +39,7 @@ steps:
   - '--allow-unauthenticated'
 
 images:
-- 'europe-west9-docker.pkg.dev/$PROJECT_ID/repo-docker/mon-app-react'
+- 'europe-west9-docker.pkg.dev/$PROJECT_ID/ci-cd-docker/mon-app-react-with-tests'
 
 options:
   logging: CLOUD_LOGGING_ONLY
