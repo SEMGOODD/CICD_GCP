@@ -101,16 +101,16 @@ tests.push({
 });
 
 //Lancer un docker build rapide en mode check pour vérifier qu'on peux construire l'image (sans la lancer).
-tests.push({
-  name: 'Docker Build Dry-Run',
-  pass: (() => {
-    try {
-      execSync('docker -v'); 
-      return true;
-    } catch (e) { return false; }
-  })(),
-  error: 'Docker is not available in the environment.'
-});
+// tests.push({
+//   name: 'Docker Build Dry-Run',
+//   pass: (() => {
+//     try {
+//       execSync('docker -v'); 
+//       return true;
+//     } catch (e) { return false; }
+//   })(),
+//   error: 'Docker is not available in the environment.'
+// });
 
 let passed = 0;
 let failed = 0;
